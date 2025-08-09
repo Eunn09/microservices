@@ -1,1 +1,7 @@
-venv
+# Ejemplo de .gitignore para Python:
+echo "venv/" >> .gitignore
+echo "*.pyc" >> .gitignore
+echo "*.log" >> .gitignore
+echo "*.pid" >> .gitignore
+echo "*.db" >> .gitignore
+echo "__pycache__/" >> .gitignore
