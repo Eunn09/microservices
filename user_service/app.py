@@ -259,6 +259,6 @@ def login():
 
 
 if __name__ == '__main__':
-    logger.info("Starting Auth Service on port 5001")
+    logger.info("Starting User Service on port 5002")
     init_db()
-    app.run(port=5001, debug=True)
+    app.run(port=5002, debug=True)
