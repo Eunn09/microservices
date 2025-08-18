@@ -1,0 +1,10 @@
+2025-08-10 00:28:42,456 - INFO - Starting API Gateway on port 5000
+ * Serving Flask app 'app'
+ * Debug mode: on
+2025-08-10 00:28:42,569 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-08-10 00:28:42,570 - INFO - [33mPress CTRL+C to quit[0m
+2025-08-10 00:28:42,582 - INFO -  * Restarting with stat
+2025-08-10 00:28:45,381 - INFO - Starting API Gateway on port 5000
+2025-08-10 00:28:45,471 - WARNING -  * Debugger is active!
+2025-08-10 00:28:45,475 - INFO -  * Debugger PIN: 139-021-082
