@@ -1,0 +1,109 @@
+<div class="kanban-board">
+  <!-- Columna: In Progress -->
+  <div class="kanban-column">
+    <h3>In Progress</h3>
+    <div 
+      class="drop-zone"
+      pDroppable="task"
+      (onDrop)="moveTask(selectedTask!, 'In progress')">
+
+      <div 
+        *ngFor="let task of inProgressTasks; trackBy: trackByTaskId"
+        class="task-card"
+        pDraggable="task"
+        (onDragStart)="selectedTask = task">
+
+        <p-card>
+          <ng-template pTemplate="title">{{ task.name_task }}</ng-template>
+          <ng-template pTemplate="subtitle">{{ formatDate(task.deadline) }}</ng-template>
+          <p>{{ task.desc_task }}</p>
+          <p-tag [severity]="getStatusSeverity(task.status)" [value]="task.status"></p-tag>
+          <button pButton label="Editar" icon="pi pi-pencil" (click)="editTask(task)" class="p-button-sm"></button>
+          <button pButton label="Eliminar" icon="pi pi-trash" (click)="deleteTask(task)" class="p-button-danger p-button-sm"></button>
+        </p-card>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Columna: Revision -->
+  <div class="kanban-column">
+    <h3>Revision</h3>
+    <div 
+      class="drop-zone"
+      pDroppable="task"
+      (onDrop)="moveTask(selectedTask!, 'Revision')">
+
+      <div 
+        *ngFor="let task of revisionTasks; trackBy: trackByTaskId"
+        class="task-card"
+        pDraggable="task"
+        (onDragStart)="selectedTask = task">
+
+        <p-card>
+          <ng-template pTemplate="title">{{ task.name_task }}</ng-template>
+          <ng-template pTemplate="subtitle">{{ formatDate(task.deadline) }}</ng-template>
+          <p>{{ task.desc_task }}</p>
+          <p-tag [severity]="getStatusSeverity(task.status)" [value]="task.status"></p-tag>
+          <button pButton label="Editar" icon="pi pi-pencil" (click)="editTask(task)" class="p-button-sm"></button>
+          <button pButton label="Eliminar" icon="pi pi-trash" (click)="deleteTask(task)" class="p-button-danger p-button-sm"></button>
+        </p-card>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Columna: Completed -->
+  <div class="kanban-column">
+    <h3>Completed</h3>
+    <div 
+      class="drop-zone"
+      pDroppable="task"
+      (onDrop)="moveTask(selectedTask!, 'Completed')">
+
+      <div 
+        *ngFor="let task of completedTasks; trackBy: trackByTaskId"
+        class="task-card"
+        pDraggable="task"
+        (onDragStart)="selectedTask = task">
+
+        <p-card>
+          <ng-template pTemplate="title">{{ task.name_task }}</ng-template>
+          <ng-template pTemplate="subtitle">{{ formatDate(task.deadline) }}</ng-template>
+          <p>{{ task.desc_task }}</p>
+          <p-tag [severity]="getStatusSeverity(task.status)" [value]="task.status"></p-tag>
+          <button pButton label="Editar" icon="pi pi-pencil" (click)="editTask(task)" class="p-button-sm"></button>
+          <button pButton label="Eliminar" icon="pi pi-trash" (click)="deleteTask(task)" class="p-button-danger p-button-sm"></button>
+        </p-card>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Columna: Paused -->
+  <div class="kanban-column">
+    <h3>Paused</h3>
+    <div 
+      class="drop-zone"
+      pDroppable="task"
+      (onDrop)="moveTask(selectedTask!, 'Paused')">
+
+      <div 
+        *ngFor="let task of pausedTasks; trackBy: trackByTaskId"
+        class="task-card"
+        pDraggable="task"
+        (onDragStart)="selectedTask = task">
+
+        <p-card>
+          <ng-template pTemplate="title">{{ task.name_task }}</ng-template>
+          <ng-template pTemplate="subtitle">{{ formatDate(task.deadline) }}</ng-template>
+          <p>{{ task.desc_task }}</p>
+          <p-tag [severity]="getStatusSeverity(task.status)" [value]="task.status"></p-tag>
+          <button pButton label="Editar" icon="pi pi-pencil" (click)="editTask(task)" class="p-button-sm"></button>
+          <button pButton label="Eliminar" icon="pi pi-trash" (click)="deleteTask(task)" class="p-button-danger p-button-sm"></button>
+        </p-card>
+
+      </div>
+    </div>
+  </div>
+</div>

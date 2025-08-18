@@ -1,0 +1,12 @@
+.not-found-container {
+  text-align: center;
+  padding: 100px 20px;
+}
+.not-found-container h1 {
+  font-size: 5rem;
+  color: crimson;
+}
+.not-found-container .volver {
+  color: royalblue;
+  text-decoration: underline;
+}

@@ -1,0 +1,204 @@
+<div class="login-container">
+  <!-- Elementos decorativos -->
+  <div class="decorative-elements">
+    <div class="particle particle-1"></div>
+    <div class="particle particle-2"></div>
+    <div class="particle particle-3"></div>
+    <div class="particle particle-4"></div>
+    <div class="particle particle-5"></div>
+  </div>
+
+  <!-- Formulario de Login - PASO 1: Credenciales -->
+  <div *ngIf="loginStep === 1" class="login-card">
+    <div class="login-header">
+      <div class="login-icon">
+        <i class="pi pi-lock" style="font-size: 2.5rem;"></i>
+      </div>
+      <h1 class="login-title">Iniciar Sesión</h1>
+      <p class="login-subtitle">Accede a tu cuenta de forma segura</p>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div *ngIf="errorMessage" class="error-message">
+      <i class="pi pi-exclamation-triangle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Usuario -->
+      <div class="field">
+        <label for="username" class="field-label">
+          <i class="pi pi-user"></i>
+          Usuario
+        </label>
+        <input 
+          pInputText 
+          id="username"
+          formControlName="username" 
+          placeholder="Ingresa tu usuario"
+          class="p-inputtext"
+          [disabled]="isLoading"
+          (keydown.enter)="focusNextField()" />
+        <small 
+          *ngIf="usernameErrors" 
+          class="field-error">
+          <i class="pi pi-exclamation-triangle"></i>
+          {{ usernameErrors }}
+        </small>
+      </div>
+
+      <!-- Contraseña -->
+      <div class="field">
+        <label for="password" class="field-label">
+          <i class="pi pi-key"></i>
+          Contraseña
+        </label>
+        <input 
+          pInputText
+          type="password"
+          id="password"
+          formControlName="password" 
+          placeholder="Ingresa tu contraseña"
+          class="p-inputtext"
+          [disabled]="isLoading"
+          (keydown)="handlePasswordKeyDown($event)" />
+        <small 
+          *ngIf="passwordErrors" 
+          class="field-error">
+          <i class="pi pi-exclamation-triangle"></i>
+          {{ passwordErrors }}
+        </small>
+      </div>
+
+      <!-- Botones -->
+      <div class="button-group">
+        <button
+          type="submit"
+          class="p-button login-button"
+          [disabled]="!loginForm.get('username')?.valid || !loginForm.get('password')?.valid || isLoading">
+          <i class="pi pi-sign-in" *ngIf="!isLoading"></i>
+          <i class="pi pi-spin pi-spinner" *ngIf="isLoading"></i>
+          <span>{{ isLoading ? 'Verificando...' : 'Continuar' }}</span>
+        </button>
+      </div>
+
+      <!-- Botones de prueba (solo en desarrollo) -->
+      <div class="test-buttons">
+        <button
+          type="button"
+          class="p-button test-button small-button"
+          (click)="fillTestData()">
+          <i class="pi pi-play"></i>
+          <span>Datos Test</span>
+        </button>
+        
+        <button
+          type="button"
+          class="p-button test-button small-button"
+          (click)="clearForm()">
+          <i class="pi pi-times"></i>
+          <span>Limpiar</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Link de registro -->
+    <div class="register-link">
+      <p>¿No tienes cuenta?</p>
+      <button type="button" class="link-button" (click)="goToRegister()">
+        Crear cuenta
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="login-footer">
+      <small>&copy; 2024 Mi Aplicación. Todos los derechos reservados.</small>
+    </div>
+  </div>
+
+  <!-- Vista para código 2FA - PASO 2: Autenticación 2FA -->
+  <div *ngIf="loginStep === 2" class="login-card">
+    <div class="login-header">
+      <div class="login-icon">
+        <i class="pi pi-shield" style="font-size: 2.5rem;"></i>
+      </div>
+      <h1 class="login-title">Autenticación 2FA</h1>
+      <p class="login-subtitle">Ingresa el código de tu aplicación de autenticación</p>
+      
+      <!-- Mostrar información del usuario -->
+      <div style="margin-top: 1rem; padding: 0.5rem; background: rgba(59, 130, 246, 0.1); border-radius: 0.5rem;">
+        <small style="color: #3b82f6;">
+          <i class="pi pi-user"></i>
+          Usuario: <strong>{{ loginForm.get('username')?.value }}</strong>
+        </small>
+      </div>
+    </div>
+
+    <!-- Mensaje de error -->
+    <div *ngIf="errorMessage" class="error-message">
+      <i class="pi pi-exclamation-triangle"></i>
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Código TOTP -->
+      <div class="field">
+        <label for="totp_code" class="field-label">
+          <i class="pi pi-key"></i>
+          Código de 6 dígitos
+        </label>
+        <input 
+          pInputText 
+          id="totp_code"
+          formControlName="totp_code" 
+          placeholder="123456"
+          class="p-inputtext totp-input"
+          [disabled]="isLoading"
+          maxlength="6"
+          pattern="[0-9]*"
+          inputmode="numeric"
+          style="text-align: center; font-size: 1.2rem; letter-spacing: 0.2em;"
+          (keydown)="handleTotpKeyDown($event)"
+          #totpInput />
+        <small 
+          *ngIf="totpErrors" 
+          class="field-error">
+          <i class="pi pi-exclamation-triangle"></i>
+          {{ totpErrors }}
+        </small>
+        
+        <!-- Información adicional -->
+        <small style="color: #6b7280; margin-top: 0.5rem; display: block;">
+          <i class="pi pi-info-circle"></i>
+          Abre tu aplicación de autenticación y ingresa el código de 6 dígitos
+        </small>
+      </div>
+
+      <!-- Botones -->
+      <div class="button-group">
+        <button
+          type="submit"
+          class="p-button login-button"
+          [disabled]="!loginForm.get('totp_code')?.valid || isLoading">
+          <i class="pi pi-sign-in" *ngIf="!isLoading"></i>
+          <i class="pi pi-spin pi-spinner" *ngIf="isLoading"></i>
+          <span>{{ isLoading ? 'Verificando...' : 'Iniciar Sesión' }}</span>
+        </button>
+        
+        <button
+          type="button"
+          class="p-button p-button-secondary"
+          (click)="backToCredentials()"
+          [disabled]="isLoading">
+          <i class="pi pi-arrow-left"></i>
+          <span>Volver</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Footer -->
+    <div class="login-footer">
+      <small>&copy; 2024 Mi Aplicación. Todos los derechos reservados.</small>
+    </div>
+  </div>
+</div>
